@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Radhika - Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --fg: #0b0b0b;
+      --muted: #6b6b6b;
+      --accent: #000000; 
+      --glass: rgba(11,11,11,0.06);
+      --radius: 16px;
+      --max-width: 1100px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--fg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+      line-height:1.45;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:48px;
+    }
+
+    .brand{
+      font-weight:900;
+      letter-spacing:0.6px;
+      font-size:20px;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--muted);
+      margin-left:18px;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a:hover{color:var(--fg)}
+
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:40px;
+      align-items:center;
+      margin-bottom:64px;
+    }
+
+    .hero-left h1{
+      font-size:48px;
+      margin:0 0 12px 0;
+      font-weight:900;
+      line-height:1.02;
+      letter-spacing:-0.5px;
+    }
+    .hero-left p{color:var(--muted); margin:0 0 20px 0; font-size:16px}
+    .cta{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 18px;
+      border-radius:12px;
+      background:var(--fg);
+      color:var(--bg);
+      font-weight:700;
+      text-decoration:none;
+      transition:transform .18s ease;
+    }
+    .cta:hover{transform:translateY(-4px)}
+
+    .hero-right{
+      background:linear-gradient(180deg, rgba(0,0,0,0.03), rgba(0,0,0,0.02));
+      border-radius:14px;
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:center;
+      justify-content:center;
+    }
+    .avatar{
+      width:160px;height:160px;border-radius:20px;background:var(--glass);
+      display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;color:var(--muted);
+    }
+    .meta{color:var(--muted); text-align:center; font-size:14px}
+
+    
+    section{margin-bottom:64px;padding:28px;border-radius:12px;}
+    .card{background:#fff; box-shadow:0 6px 18px rgba(15,15,15,0.04); border-radius:12px;padding:26px}
+
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .skills-list{display:flex;flex-wrap:wrap;gap:10px}
+    .skill-pill{padding:10px 12px;border-radius:999px;background:var(--glass);font-weight:700;font-size:13px}
+
+    .project{
+      display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;margin-bottom:12px;
+      background:linear-gradient(180deg, rgba(0,0,0,0.01), rgba(0,0,0,0.01));
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .project:hover{transform:translateY(-6px); box-shadow:0 10px 30px rgba(10,10,10,0.06)}
+    .project .left{max-width:70%}
+    .project h4{margin:0 0 6px 0;font-size:18px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .proj-cta{font-weight:700;text-decoration:none;color:var(--accent); font-size:14px}
+
+    
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    .contact-form input,.contact-form textarea{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);margin-bottom:12px;font-size:14px;
+    }
+    .btn{display:inline-block;padding:12px 16px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font-weight:700;text-decoration:none}
+
+    footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;padding-top:18px}
+
+    
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr; text-align:left}
+      .contact-grid{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">RADHIKA</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    
+    <section class="hero">
+      <div class="hero-left">
+        <h1 id="intro-line">Hi, I'm <span id="name">RADHIKA</span>.</h1>
+        <p>First year B.Tech (CSE) • Learning Web Development • Building small projects and practicing algorithms.</p>
+        <a class="cta" href="#projects">View Projects →</a>
+        <div style="height:22px"></div>
+        <div style="color:var(--muted); font-size:14px">Current focus: <strong>HTML • CSS • JavaScript • React</strong></div>
+      </div>
+
+      <div class="hero-right">
+        <div class="avatar" id="avatar">RR</div>
+        <div class="meta">
+          <div style="font-weight:800">1st Year — B.Tech (CSE)</div>
+          <div style="font-size:13px;margin-top:6px">YMCA Faridabad</div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="about" class="card">
+      <h3 style="margin-top:0;margin-bottom:10px">About</h3>
+      <div class="two-col">
+        <div>
+          <p style="color:var(--muted); margin-top:0">
+            "I'm a first-year CSE student passionate about web development and problem solving. I enjoy building small web apps, learning algorithms, and participating in college/university hackathons."
+          </p>
+
+          <ul style="color:var(--muted);margin-top:10px;padding-left:18px">
+            <li>Currently learning: React and advanced JavaScript</li>
+            <li>Interests: Want to do EVERYTHING</li>
+            <li>Looking for: internships, collab on small projects</li>
+          </ul>
+        </div>
+        <div>
+          <div style="background:var(--glass);padding:14px;border-radius:10px">
+            <div style="font-weight:800;margin-bottom:8px">Quick facts</div>
+            <div style="color:var(--muted);font-size:14px">
+              <div>🎓 Year: 1st year — B.Tech (CSE)</div>
+              <div>🏫 College: YMCA Faridabad</div>
+              <div>⚡ Role: Student / Learner / Developer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="skills" class="card">
+      <h3 style="margin-top:0;margin-bottom:12px">Skills</h3>
+      <div class="skills-list">
+        <div class="skill-pill">HTML</div>
+        <div class="skill-pill">CSS</div>
+        <div class="skill-pill">JavaScript</div>
+        <div class="skill-pill">Git & GitHub</div>
+      </div>
+
+      <div style="height:18px"></div>
+      <div style="color:var(--muted);font-size:14px">Tools: VS Code • Chrome DevTools • Canva (Basics)</div>
+    </section>
+
+    
+    <section id="projects">
+      <div class="card">
+        <h3 style="margin-top:0;margin-bottom:12px">Projects</h3>
+
+        <div class="project">
+          <div class="left">
+            <h4>Eventify — College Events Hub</h4>
+            <p>Landing page & concept for managing college events, clubs, and registrations. Built with HTML/CSS/JS.</p>
+          </div>
+          <div style="text-align:right">
+            <a class="proj-cta" href="https://github.com/RADHIKA16019/Eventify-Event-Tracker" onclick="alert('Open project link or demo')" aria-hidden="true">View →</a>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="left">
+            <h4>Smart Canteen (IdeaCrux)</h4>
+            <p>Hackathon project — Queue management and online ordering prototype. Team: Eternals (3rd place).</p>
+          </div>
+          <div style="text-align:right">
+            <a class="proj-cta" href="https://github.com/RADHIKA16019/CafeMate" onclick="alert('Open project link or demo')">View →</a>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="left">
+            <h4>Projects</h4>
+            <p>Some project that help me to understand JavaScript better.</p>
+          </div>
+          <div style="text-align:right">
+            <a class="proj-cta" href="https://github.com/RADHIKA16019/Projects" onclick="alert('Open project link or demo')">View →</a>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="left">
+            <h4>SamajhLo DBT</h4>
+            <p>SIH project — An online system to streamline Direct Benefit Transfer by ensuring faster, secure, and transparent fund delivery</p>
+          </div>
+          <div style="text-align:right">
+            <a class="proj-cta" href="https://github.com/RADHIKA16019/samajhlo.DBT-2025-" onclick="alert('Open project link or demo')">View →</a>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="left">
+            <h4>Mini Portfolio (This Site)</h4>
+            <p>Personal portfolio built in a minimal animated style (GSAP) — shows projects, skills and contact.</p>
+          </div>
+          <div style="text-align:right">
+            <a class="proj-cta" href="#" onclick="alert('Open project link or demo')">View →</a>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:12px">
+          <a class="btn" href="#contact">Contact me for collab</a>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="achievements" class="card">
+      <h3 style="margin-top:0;margin-bottom:12px">Achievements & Certificates</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="background:var(--glass);padding:12px;border-radius:10px;min-width:220px">
+          <div style="font-weight:800">IdeaCrux — 3rd Place</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Smart Canteen / Queue Management — Team Eternals</div>
+        </div>
+
+        <div style="background:var(--glass);padding:12px;border-radius:10px;min-width:220px">
+          <div style="font-weight:800">Hackathon Participation</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Multiple college events & tech meetups</div>
+        </div>
+
+        <div style="background:var(--glass);padding:12px;border-radius:10px;min-width:220px">
+          <div style="font-weight:800">Certs</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">
+            <img src="Certificate.png" alt="image" height="50px">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="contact" class="card">
+      <h3 style="margin-top:0;margin-bottom:12px">Contact</h3>
+      <div class="contact-grid">
+        <div>
+          <p style="color:var(--muted)">If you'd like to collaborate, hire me for a small project, or want to view code — send a message below.</p>
+          <div style="margin-top:12px">
+            <strong>Email:</strong> <span style="color:var(--muted)"><a href="mailto:radhika16019@gmail.com">radhika16019@gmail.com</a></span><br>
+            <strong>LinkedIn:</strong> <span style="color:var(--muted)"><a href="https://www.linkedin.com/in/radhika-a6a84837a">Visit Profile</a></span><br>
+            <strong>GitHub:</strong> <span style="color:var(--muted)"><a href="https://github.com/RADHIKA16019">Visit Account</a></span><br>
+            <strong>InstaGram:</strong> <span style="color:var(--muted)"><a href="https://instagram.com/radhika_16019" target="_blank">Instagram: @radhika_16019</a></span>
+          
+
+          </div>
+        </div>
+
+        <div>
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Message sent (demo).');">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Your email" required>
+            <textarea rows="4" placeholder="Message" required></textarea>
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> RADHIKA </div>
+      <div style="opacity:.9">Made with ❤ • First year CSE</div>
+    </footer>
+  </div>
+
+  
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+ 
